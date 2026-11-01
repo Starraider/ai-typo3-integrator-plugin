@@ -1,0 +1,55 @@
+{
+  "skill_name": "typo3-astryx",
+  "evals": [
+    {
+      "id": 1,
+      "kind": "representative",
+      "prompt": "Add a semantic warning color to Astryx and use it for a new warning state in the notice Content Block. The extension is installed from a Composer path repository in a monorepo.",
+      "expected_output": "The agent discovers the Composer root and checked-out Astryx package path, then adds the token to the correct shared family/registry. The block recipe remains in the block's private source, is imported by the rendering entrypoint, and uses the finite Astryx recipe contract.",
+      "files": ["<project-root>/doc/design-system-guide.md", "<astryx-extension-root>/Build/design-tokens.json", "<astryx-extension-root>/ContentBlocks/ContentElements/notice/"],
+      "expectations": [
+        "The token uses a semantic --astryx-* name and is not named for a theme or mode",
+        "The controlled Content Block styling uses StyleX and its recipe is imported from the correct rendering entrypoint",
+        "The Composer root and extension path are discovered instead of assumed",
+        "The response identifies bridge/build and relevant verification steps without editing generated outputs"
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "edge-case",
+      "prompt": "Astryx is installed under vendor/ and our consuming sitepackage is Composer package acme/brand-portal at packages/brand-portal, not under an as-yet-unknown conventional name. Add a site-only card treatment, add a forest theme to Astryx, and migrate our production FSC site in the same request.",
+      "expected_output": "The agent locates the package source and actual consumer package from Composer/configuration rather than assuming a sitepackage name or editing vendor files. The card treatment stays site-owned. The theme checklist covers the token registry, theme source, imports, TYPO3 allowlists/settings/labels, documentation, bridge and nested/mode review. FSC removal is treated as a planned migration; the agent reads the supported mapping and performs only a dry run unless apply is explicitly authorized and the backup/report prerequisites are met.",
+      "files": ["<astryx-extension-root>/Documentation/Installation/Index.rst", "<astryx-extension-root>/Documentation/Styling/Index.rst", "packages/brand-portal/composer.json"],
+      "expectations": [
+        "The agent does not assume a fixed sitepackage name, project layout, or DDEV runtime",
+        "Site-only styling is authored in the actual consumer package using its supported StyleX entrypoint",
+        "Theme identity stays separate from light/dark mode and semantic token names remain stable",
+        "The migration is not described as universal or automatically lossless",
+        "No astryx:migrate --apply or production data write occurs without authorization and documented prerequisites"
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "edge-case",
+      "prompt": "The Astryx Composer package is installed as a release under vendor/ and its source files are not part of the repository. Update one of its shared StyleX token modules.",
+      "expected_output": "The agent does not edit vendor files in place. It finds the project's existing source checkout, fork, or Composer patch workflow; if none exists, it explains the reproducible source change path before modifying anything.",
+      "files": ["<project-root>/composer.json", "<project-root>/composer.lock", "<project-root>/vendor/skom/typo3-astryx/"],
+      "expectations": [
+        "Generated or installed dependency files are not treated as the durable authored source",
+        "The agent checks for a source checkout, fork, or established patch workflow",
+        "No direct vendor mutation is proposed as the final implementation"
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "near-miss",
+      "prompt": "Install StyleX Connector and Vite in a generic TYPO3 sitepackage with Bootstrap; it is not using Astryx.",
+      "expected_output": "The agent routes generic pipeline setup to typo3-stylex and does not impose Astryx folder names, theme registry, or recipe contracts.",
+      "files": [],
+      "expectations": [
+        "The task is routed to typo3-stylex rather than treating an unrelated project as Astryx",
+        "No Astryx-specific files or theme/recipe conventions are proposed for the unrelated site"
+      ]
+    }
+  ]
+}

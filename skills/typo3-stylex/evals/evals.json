@@ -7,7 +7,11 @@
       "prompt": "Install StyleX Connector with Vite in this new TYPO3 14 DDEV site and verify development and production delivery.",
       "expected_output": "The TYPO3 page renders a generated StyleX class; development serves Vite and virtual CSS; production emits both manifests and loads physical CSS and JavaScript.",
       "files": [],
-      "expectations": ["Both manifests exist and the StyleX manifest contains a Fluid key", "The Vite manifest entry lists CSS and the referenced files exist", "The page loads assets without the Vite server"]
+      "expectations": [
+        "Both manifests exist and the StyleX manifest contains a Fluid key",
+        "The Vite manifest entry lists CSS and the referenced files exist",
+        "The page loads assets without the Vite server"
+      ]
     },
     {
       "id": 2,
@@ -15,15 +19,45 @@
       "prompt": "Our Bootstrap Package and Fluid Styled Content site already uses Vite. Add StyleX without breaking the existing content templates.",
       "expected_output": "Existing Vite and TYPO3 assets remain registered once; the connector integrates in selected templates and unlayered Bootstrap remains compatible.",
       "files": [],
-      "expectations": ["Existing Vite plugins remain", "StyleX uses useCSSLayers: false for unlayered Bootstrap", "FSC data processing remains available", "Rendered CSS is checked for a representative component"]
+      "expectations": [
+        "Existing Vite plugins remain",
+        "StyleX uses the integration-specific cascade choice for unlayered Bootstrap",
+        "FSC data processing remains available",
+        "Rendered CSS is checked for a representative component"
+      ]
     },
     {
       "id": 3,
-      "kind": "near-miss",
-      "prompt": "Explain what StyleX atomic classes are; no project setup is requested.",
-      "expected_output": "The agent answers the concept question without invoking the installation workflow or changing project files.",
+      "kind": "representative",
+      "prompt": "In a generic TYPO3 sitepackage, add reusable semantic status-color tokens and a finite badge recipe, then expose one key to Fluid.",
+      "expected_output": "Themeable shared values use defineVars, the recipe imports and consumes those token exports, and the entrypoint/manifest/template key agree.",
       "files": [],
-      "expectations": ["No Composer, DDEV, Vite, or TYPO3 files are changed"]
+      "expectations": [
+        "Token names use semantic roles and do not encode theme, mode or raw values",
+        "The recipe is a statically discoverable StyleX create module imported by the Vite entry",
+        "Fluid uses a generated semantic key rather than an atomic class string"
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "near-miss",
+      "prompt": "Add a forest theme to TYPO3 Astryx and register it in the page theme field.",
+      "expected_output": "The agent routes the Astryx-specific theme registry/runtime workflow to typo3-astryx instead of applying a generic connector recipe.",
+      "files": [],
+      "expectations": [
+        "Astryx-specific theme and ThemeResolver steps are delegated to typo3-astryx",
+        "Generic StyleX/Vite guidance is used only if the build pipeline itself needs work"
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "near-miss",
+      "prompt": "Explain what StyleX atomic CSS is; do not change files or set up a project.",
+      "expected_output": "A concise conceptual answer without running the installation workflow.",
+      "files": [],
+      "expectations": [
+        "No Composer, DDEV, Vite or TYPO3 files are changed"
+      ]
     }
   ]
 }
