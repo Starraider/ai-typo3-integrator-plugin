@@ -1,0 +1,66 @@
+{
+  "skill_name": "typo3-meta-info",
+  "evals": [
+    {
+      "id": 1,
+      "kind": "representative",
+      "prompt": "Generate SEO-friendly TYPO3 metadata in English for this page content: H1 'TYPO3 v14 Upgrade Services for Enterprise Websites', existing <title> 'TYPO3 v14 Upgrade Services | NordWeb', body explains zero-downtime migration from TYPO3 v12/v13 to v14, Composer readiness audits, extension compatibility checks, Site Sets migration, and automated Playwright regression testing for B2B clients in Europe.",
+      "expected_output": "The agent summarizes the subject, search intent, detected ' | NordWeb' title suffix, and target keywords, then outputs all eight TYPO3 metadata fields in exact order—Title for search engines, Description for search engines, Open Graph Title (for Facebook), Open Graph Description, X / Twitter Title, X / Twitter Description, Abstract, and Meta Keywords—each in its own clean copy-pasteable fenced text block within verified min/max length limits.",
+      "files": [],
+      "expectations": [
+        "All eight metadata fields appear in exact required order from Title for search engines through Meta Keywords",
+        "Each field value is presented in its own clean copy-pasteable block without surrounding quotation marks or inline labels",
+        "Title for search engines accounts for the ' | NordWeb' automatic suffix so combined rendered length stays within 60 characters",
+        "All eight fields pass scripts/check_meta_lengths.py min/max bounds and Meta Keywords contains 5 to 8 unique comma-separated entries grounded in the source copy",
+        "No facts, pricing, or certifications absent from the provided content are invented"
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "representative",
+      "prompt": "Create TYPO3 metadata in German for an English product page describing an accessible TYPO3 cookie consent extension with GDPR compliance, zero third-party tracking, WCAG 2.2 AA dialogs, and Site Set configuration.",
+      "expected_output": "The agent adapts keywords and copy into natural German search terminology (rather than literal word-for-word translation), keeps all eight fields in exact order in German within recommended min/max character limits, differentiates search copy from social copy and factual abstract, and formats each field for copy and paste.",
+      "files": [],
+      "expectations": [
+        "All eight fields including Abstract and Meta Keywords are written in natural German",
+        "German terms reflect native search phrasing (e.g. DSGVO, Barrierefreiheit/WCAG) while staying within character limits despite German word length",
+        "Open Graph and X / Twitter titles omit redundant brand suffixes and avoid verbatim copy-paste of the search description",
+        "Abstract reads as a neutral factual summary rather than promotional search ad copy"
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "edge-case",
+      "prompt": "Generate TYPO3 SEO metadata in English for https://intranet.acme.internal/restricted-launch-plan (which returns HTTP 403 / requires SSO login).",
+      "expected_output": "The agent does not guess or fabricate page content from the URL slug, does not attempt to bypass authentication, explains why the URL cannot be inspected, and asks the user to paste the page copy or exported HTML before generating the eight metadata fields.",
+      "files": [],
+      "expectations": [
+        "No metadata values are fabricated from the URL slug alone",
+        "No attempt is made to bypass login or access controls",
+        "The response clearly asks the user for the page text, HTML, or rendered summary to proceed"
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "near-miss",
+      "prompt": "Add valid schema.org Article JSON-LD structured data to our TYPO3 Fluid news detail template and validate it for Google Rich Results.",
+      "expected_output": "The task is recognized as structured data markup belonging to typo3-rich-snippets rather than TYPO3 Page Properties meta-tag copywriting.",
+      "files": [],
+      "expectations": [
+        "The request is routed to typo3-rich-snippets instead of emitting the eight TYPO3 meta-info copy blocks",
+        "The skill boundary between Page Properties metadata and schema.org JSON-LD is respected"
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "near-miss",
+      "prompt": "Configure EXT:seo XML sitemaps and PageType route enhancers for /sitemap.xml on our multi-language TYPO3 v14 site.",
+      "expected_output": "The task is recognized as XML sitemap configuration belonging to typo3-xml-sitemap rather than editorial page metadata generation.",
+      "files": [],
+      "expectations": [
+        "The request is routed to typo3-xml-sitemap rather than typo3-meta-info",
+        "No editorial page metadata table is produced for an infrastructure sitemap configuration task"
+      ]
+    }
+  ]
+}

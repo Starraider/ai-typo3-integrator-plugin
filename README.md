@@ -5,7 +5,7 @@ This collection of portable, reusable Skills complies with the [Agent Plugin 1.0
 ## Package contract
 
 - **Plugin:** `ai-typo3-integrator-plugin` (`plugin.json`, schema 1.0.0)
-- **Portable components:** 28 immediate-child [Agent Skills](https://agentskills.io/specification) in `skills/`
+- **Portable components:** 29 immediate-child [Agent Skills](https://agentskills.io/specification) in `skills/`
 - **MCP servers:** none
 - **License:** CC-BY-4.0; see [LICENSE](LICENSE)
 
@@ -36,6 +36,7 @@ This collection of portable, reusable Skills complies with the [Agent Plugin 1.0
 | [typo3-iconpack](skills/typo3-iconpack/README.md) | Iconpack providers, backend/Fluid icons, assets, RTE insertion, and maintenance |
 | [typo3-language-menu](skills/typo3-language-menu/README.md) | Language switcher with browser detection and preference persistence |
 | [typo3-menu-dataprocessor](skills/typo3-menu-dataprocessor/README.md) | Navigation menus and language menus via data processors |
+| [typo3-meta-info](skills/typo3-meta-info/README.md) | SEO- and social-optimized TYPO3 page metadata from URLs or page content |
 | [typo3-playwright-ddev](skills/typo3-playwright-ddev/README.md) | Playwright and accessibility test setup in DDEV |
 | [typo3-playwright-workflow](skills/typo3-playwright-workflow/README.md) | Focused Playwright and visual-regression verification |
 | [typo3-project-template](skills/typo3-project-template/README.md) | Reproducible TYPO3 v14 starter sites, distributions, and demo-data payloads |
