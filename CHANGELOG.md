@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/Starraider/ai-typo3-integrator-plugin/compare/v1.2.0...v1.3.0) (2026-11-25)
+
+
+### Features
+
+* add typo3-meta-info agent skill for SEO and social metadata generation ([498189e](https://github.com/Starraider/ai-typo3-integrator-plugin/commit/498189ea52e979c46e0cdae1532ae4616871d7cb))
+
 ## [1.1.0](https://github.com/Starraider/ai-typo3-integrator-plugin/compare/v1.0.0...v1.1.0) (2026-09-29)
 
 
