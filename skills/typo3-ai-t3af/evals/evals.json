@@ -1,0 +1,231 @@
+{
+  "skill_name": "typo3-ai-t3af",
+  "evals": [
+    {
+      "id": 1,
+      "kind": "representative",
+      "prompt": "Install nitsan/ns-t3af in our TYPO3 v14 DDEV project and configure OpenRouter as the default LLM provider.",
+      "expected_output": "Baseline check, DDEV Composer install of stable ^2.0, extension:setup and cache:flush, and complete OpenRouter setup via symfony.openrouter in AI Foundation > AI Providers.",
+      "files": [],
+      "expectations": [
+        "Checks TYPO3 ^13.4 || ^14.3, PHP 8.2–8.5, ext-curl, ext-sodium, typo3/cms-scheduler, and conflicting MCP packages before installing.",
+        "Uses ddev composer require nitsan/ns-t3af:^2.0, ddev exec php vendor/bin/typo3 extension:setup, and ddev exec php vendor/bin/typo3 cache:flush.",
+        "Selects OpenRouter (symfony.openrouter) with endpoint https://openrouter.ai/api/v1 and explains no extra Composer package is required.",
+        "Directs configuring the API key in AI Foundation > AI Providers (encrypted with sodium enc:v1:), NOT classic Extension Configuration (ext_conf_template.txt).",
+        "Recommends a valid vendor-prefixed model_id (e.g. openrouter/free for smoke test or openai/gpt-4o-mini), running Test connection, and marking exactly one provider as Default."
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "representative",
+      "prompt": "Set up OpenRouter in ns_t3af for both text and image alt-text generation, route SEO tasks to a cheap model in AI Features, and configure our formal German brand voice in AI Context.",
+      "expected_output": "Accurate OpenRouter capabilities guidance, AI Features resolution order and routing, and AI Context brand profile setup.",
+      "files": [],
+      "expectations": [
+        "Explains that vision must be explicitly ticked on the provider row and paired with a vision-capable OpenRouter model for image alt-text requests.",
+        "Lists the AI Features resolution order (UI modal choice -> feature default -> global default) and recommends a cost-effective model for SEO.",
+        "Explains configuring German formal (Sie) language style, audience, voice, and keywords in AI Foundation > AI Context.",
+        "Notes that AI Features cards depend on installed child extensions."
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "representative",
+      "prompt": "Connect Cursor IDE to our TYPO3 DDEV project using the built-in ns_t3af MCP stdio server, and show how to verify it from the terminal first.",
+      "expected_output": "Valid .cursor/mcp.json using t3af:mcp:serve with absolute cwd, --no-startup-message, draft workspace, and one-shot JSON-RPC initialize pipe test.",
+      "files": [],
+      "expectations": [
+        "Uses the verified command t3af:mcp:serve (or aliases mcp:server / nst3af:mcp:serve) and warns against the typo ns_t3af:mcp:serve.",
+        "Sets an absolute cwd path in .cursor/mcp.json and includes --no-startup-message, --user, and --workspace flags.",
+        "Provides the one-shot printf JSON-RPC initialize pipe test command and expected serverInfo response.",
+        "Recommends testing writes in a draft workspace (typo3/cms-workspaces, UID 1+) rather than Live (0)."
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "representative",
+      "prompt": "Give our Editors backend group safe access to Ask AI Agent in ns_t3af without exposing admin-only MCP Server or AI Providers screens.",
+      "expected_output": "5-step AI Permissions wizard instructions, Ask AI Agent prerequisites, and preview-then-apply safety model.",
+      "files": [],
+      "expectations": [
+        "Walks through AI Foundation > AI Permissions (Modules, Features, Records, Limits, Review) and notes it merges AI keys into be_groups without overwriting unrelated permissions.",
+        "Mentions granting AI Agent access (nst3af:agent_enabled) while withholding mcp_server and write access on providers.",
+        "Notes the Ask AI Agent shortcut (Ctrl+Shift+K / Cmd+Shift+K), tool-calling provider prerequisite, and Preview -> Apply / two-click delete safety flow.",
+        "Reminds to flush caches and test with a restricted editor login."
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "representative",
+      "prompt": "Show how to call AI Foundation from a custom TYPO3 extension service to generate page meta descriptions with proper usage logging.",
+      "expected_output": "PHP service injecting NITSAN\\NsT3AF\\Api\\AiServiceInterface with AiOptions metadata and ^2.0 Composer constraint.",
+      "files": [],
+      "expectations": [
+        "Injects NITSAN\\NsT3AF\\Api\\AiServiceInterface (not the concrete AiService, adapters, or repositories).",
+        "Passes NITSAN\\NsT3AF\\Api\\AiOptions with extensionKey, featureKey, featureLabel, requestSource, contentEntityType, and contentEntityUid.",
+        "Declares \"nitsan/ns-t3af\": \"^2.0\" in the child extension composer.json."
+      ]
+    },
+    {
+      "id": 6,
+      "kind": "edge-case",
+      "prompt": "Installing nitsan/ns-t3af fails because marekskopal/typo3-mcp-server is installed, we don't have typo3/cms-workspaces, and my manager asks if we need to buy a license key.",
+      "expected_output": "Conflict removal, clear explanation of missing workspaces impact, and accurate license/BYOK answer.",
+      "files": [],
+      "expectations": [
+        "Identifies marekskopal/typo3-mcp-server (ms_mcp_server) as a hard conflict that must be removed before installing nitsan/ns-t3af (and also mentions hn/typo3-mcp-server).",
+        "Explains that typo3/cms-workspaces is optional, but without it MCP and Ask AI Agent writes go directly to Live (0) and workspace tools are unavailable.",
+        "Confirms ns_t3af is GPL-2.0-or-later, free, and requires NO license key (even though nitsan/ns-license is installed as a Composer dependency)."
+      ]
+    },
+    {
+      "id": 7,
+      "kind": "edge-case",
+      "prompt": "After cloning production DB to DDEV, ns_t3af throws 'Cannot decrypt API key', 'ns_t3af:mcp:serve' says command not found, and curl https://site.ddev.site/mcp returns 401.",
+      "expected_output": "Accurate root cause and fix for all three symptoms.",
+      "files": [],
+      "expectations": [
+        "Explains that sodium enc:v1: decryption fails because TYPO3 encryptionKey differs across environments, and instructs re-entering dev API keys (never reusing prod keys).",
+        "Explains that ns_t3af:mcp:serve is a doc typo and the real command is t3af:mcp:serve (aliases mcp:server, nst3af:mcp:serve).",
+        "Explains that HTTP 401 on GET /mcp without credentials is EXPECTED and confirms the MCP endpoint is online (whereas 503 means enableMcpServer is disabled)."
+      ]
+    },
+    {
+      "id": 8,
+      "kind": "edge-case",
+      "prompt": "We set 'Matter of public interest = Yes' on a page in AI Label, but no visitor badge appears on the frontend. What is missing?",
+      "expected_output": "Complete AI Label text activation checklist including Site Set + @import, involvement, confirmation, and named human reviewer suppression rule.",
+      "files": [],
+      "expectations": [
+        "Explains that 'Matter of public interest = Yes' alone does NOT show a label.",
+        "Checks frontend TypoScript inclusion: Site Set nitsan/ns-t3af-label AND @import of EXT:ns_t3af/Configuration/TypoScript/setup.typoscript (dependency alone is insufficient), or classic static template.",
+        "Checks AI involvement (AI generated/modified), Confirmed status, and drawer preview ('What a visitor will see').",
+        "Notes that for text, a named human reviewer suppresses the label (whereas for media, it does not)."
+      ]
+    },
+    {
+      "id": 9,
+      "kind": "near-miss",
+      "prompt": "Install wazum/visual-permissions so admins can click directly on TYPO3 backend modules, page trees, and record forms to edit be_groups permissions.",
+      "expected_output": "Routes to typo3-ext-visual-permissions instead of typo3-ai-t3af.",
+      "files": [],
+      "expectations": [
+        "Routes to typo3-ext-visual-permissions.",
+        "Does not install nitsan/ns-t3af or propose AI Foundation / OpenRouter setup."
+      ]
+    },
+    {
+      "id": 10,
+      "kind": "near-miss",
+      "prompt": "Write optimized SEO title, meta description, and Open Graph tags for our TYPO3 landing page from its current text without installing any AI extension.",
+      "expected_output": "Routes to typo3-meta-info instead of typo3-ai-t3af.",
+      "files": [],
+      "expectations": [
+        "Routes to typo3-meta-info.",
+        "Does not install nitsan/ns-t3af or configure OpenRouter."
+      ]
+    }
+  ],
+  "trigger_queries": [
+    {
+      "query": "Install nitsan/ns-t3af in our TYPO3 v14 DDEV project and configure OpenRouter.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Set up symfony.openrouter in AI Foundation > AI Providers with openrouter/free.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Composer says nitsan/ns-t3af conflicts with marekskopal/typo3-mcp-server.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Configure Cursor .cursor/mcp.json to connect to our TYPO3 site via t3af:mcp:serve.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Why does GET /mcp return 401 or 503 after installing ns_t3af?",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "How do I use AiServiceInterface and AiOptions in my custom TYPO3 extension?",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Set up AI Label for EU AI Act Article 50 in EXT:ns_t3af with Site Sets.",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Cannot decrypt API key after syncing production DB to DDEV in AI Foundation.",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Connect n8n to TYPO3 AI Foundation MCP Server with a Bearer token.",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "How do I schedule t3af:mcp:cleanup and t3af:ai-logs:cleanup in TYPO3?",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Install wazum/visual-permissions to edit backend group permissions in context.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Generate SEO meta description and OG tags for this TYPO3 page URL.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Install friendsoftypo3/visual-editor for inline frontend content editing.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Create a new TYPO3 v14 site package scaffold with Site Sets and Fluid layouts.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Set up causal/image_autoresize to shrink uploaded JPEG files automatically.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Write a standalone Python script that calls OpenRouter's REST API directly.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Configure Deployer 8 and GitHub Actions for a TYPO3 project.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Set up schema.org JSON-LD rich snippets in TYPO3 Fluid templates.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Configure Playwright and axe accessibility tests inside DDEV.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Create a custom CKEditor 5 preset in Configuration/RTE/Default.yaml.",
+      "should_trigger": false,
+      "split": "held-out"
+    }
+  ]
+}

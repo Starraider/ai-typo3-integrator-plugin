@@ -5,7 +5,7 @@ This collection of portable, reusable Skills complies with the [Agent Plugin 1.0
 ## Package contract
 
 - **Plugin:** `ai-typo3-integrator-plugin` (`plugin.json`, schema 1.0.0)
-- **Portable components:** 32 immediate-child [Agent Skills](https://agentskills.io/specification) in `skills/`
+- **Portable components:** 33 immediate-child [Agent Skills](https://agentskills.io/specification) in `skills/`
 - **MCP servers:** none
 - **License:** CC-BY-4.0; see [LICENSE](LICENSE)
 
@@ -20,6 +20,7 @@ This collection of portable, reusable Skills complies with the [Agent Plugin 1.0
 
 | Skill | Focus |
 | --- | --- |
+| [typo3-ai-t3af](skills/typo3-ai-t3af/README.md) | `nitsan/ns-t3af` (AI Foundation) setup, LLM providers (default OpenRouter), AI Context, Prompts, Permissions, Ask AI Agent, AI Label, MCP server, and `AiServiceInterface` |
 | [typo3-astryx](skills/typo3-astryx/README.md) | Astryx extension setup, Content Blocks, StyleX tokens and recipes, themes, and overrides |
 | [typo3-content-blocks](skills/typo3-content-blocks/README.md) | Content Blocks configuration, rendering, and troubleshooting |
 | [typo3-csp](skills/typo3-csp/README.md) | Content Security Policy rollout and hardening |
