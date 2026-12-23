@@ -1,0 +1,235 @@
+{
+  "skill_name": "typo3-ext-visual-permissions",
+  "evals": [
+    {
+      "id": 1,
+      "kind": "representative",
+      "prompt": "Install wazum/visual-permissions in our TYPO3 v14 DDEV project, disable card flip animations, and remap the toggle shortcut to 'p' in config/system/settings.php.",
+      "expected_output": "Compatibility check (TYPO3 v14.3+, PHP 8.2+, typo3/cms-beuser), ddev composer require, cache flush, and valid nested ExtensionConfiguration array in settings.php.",
+      "files": [],
+      "expectations": [
+        "Checks composer.json/composer.lock for TYPO3 ^13.4 || ^14.3, PHP ^8.2, and typo3/cms-beuser before installing.",
+        "Uses ddev composer require wazum/visual-permissions and flushes TYPO3 caches.",
+        "Writes nested array syntax ($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['visual_permissions']['shortcut']['toggle'] = 'p') instead of a flat 'shortcut.toggle' key.",
+        "Sets animation to '0'/false and notes prefers-reduced-motion also stops animations.",
+        "Notes the extension is alpha and recommends verifying on dev/staging before production."
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "representative",
+      "prompt": "Walk me through granting our Editors group Read & Write access to tt_content, allowing specific fields and CType values, and interpreting the square icons in Visual Permissions.",
+      "expected_output": "Step-by-step Records and fields workflow covering table reach band, Allow fields button, explicit_allowdeny CType dialog, draft save, and all 7 AccessVerdict meanings.",
+      "files": [],
+      "expectations": [
+        "Uses the table reach band (No Access / Read / Read & Write) and notes Read & Write requires tables_select with tables_modify.",
+        "References the Allow fields button at the end of the record form button row (not the replaced pre-0.3.0 'Assign permissions' button).",
+        "Explains opening Choose page content types to write explicit_allowdeny for CType.",
+        "Explains that changes stay in an in-memory draft until explicitly applied via Allow/Disallow/Apply.",
+        "Accurately distinguishes the AccessVerdict states including inherited, allowedAndInherited, adminOnly, neverEditable, and notApplicable."
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "representative",
+      "prompt": "We need to assign Page mounts, File mounts (including a folder with no file mount record yet), and file operations for a backend group in visual_permissions.",
+      "expected_output": "Clear instructions for Page mounts, File mounts reuse vs new sys_filemounts creation on pid=0, and global file_permissions dialog.",
+      "files": [],
+      "expectations": [
+        "Covers switching to Page mounts, flipping with Add page mounts, and applying the draft to be_groups.db_mountpoints.",
+        "Explains that existing writable sys_filemounts records (read_only = 0) are reused while unmounted folders prompt for a name and create a new sys_filemounts record on pid = 0.",
+        "Explains that file operations apply globally across all file mounts and are configured via Choose file operations (be_groups.file_permissions).",
+        "Mentions that missing storages/folders are excluded and cannot be mounted."
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "edge-case",
+      "prompt": "In Visual Permissions, a field shows as inherited on our Faculty Editors group and I cannot turn it off there. How do I find which group grants it and which other groups also have it?",
+      "expected_output": "Diagnosis using the field's verdict card, Subgroups that allow it with Show group, and Other groups that allow it.",
+      "files": [],
+      "expectations": [
+        "Explains that inherited permissions come from subgroups and must be changed on the owning subgroup rather than the child group.",
+        "Directs pointing at or pressing the field's square to inspect Subgroups that allow it.",
+        "Mentions clicking Show group to switch directly to the owning subgroup on the same record form.",
+        "Mentions Other groups that allow it (added in 0.3.0) for checking cross-group grants.",
+        "Distinguishes inherited from allowedAndInherited (where disallowing on the child still keeps it allowed via the subgroup)."
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "edge-case",
+      "prompt": "While configuring permissions with visual_permissions, I keep getting 'Records are not saved while permissions are edited' when trying to save a tt_content element, yet updating page permissions worked. Is something broken?",
+      "expected_output": "Accurate explanation of WriteGuard read-only behavior and its narrow exception for core Permissions module page-permission columns.",
+      "files": [],
+      "expectations": [
+        "Identifies the message as intentional WriteGuard protection active while Edit permissions mode is switched on.",
+        "Instructs toggling Edit permissions off (Ctrl/Cmd + Shift + U) before editing ordinary records or content.",
+        "Explains that WriteGuard allows updates targeting only the pages table and only page-permission columns (perms_userid, perms_groupid, perms_user, perms_group, perms_everybody, editlock) so the core Permissions module works.",
+        "Does not recommend disabling or hacking WriteGuard in vendor/."
+      ]
+    },
+    {
+      "id": 6,
+      "kind": "edge-case",
+      "prompt": "We mounted a page branch for our Editors group in Visual Permissions, but editors still cannot see the page in their page tree. What should we check?",
+      "expected_output": "Explanation of PageVisibility unseen-page warning, PAGE_SHOW check on pages permissions, and fixing via the linked core Permissions module.",
+      "files": [],
+      "expectations": [
+        "Checks the unseen-page warning in the Page mounts panel.",
+        "Explains that PageVisibility checks perms_everybody and perms_groupid/perms_group for PAGE_SHOW.",
+        "Directs opening the linked core Permissions module to grant visibility to the group (which works while permission mode stays on)."
+      ]
+    },
+    {
+      "id": 7,
+      "kind": "edge-case",
+      "prompt": "Our security lead asks whether regular editors see Visual Permissions code, how permission writes are authenticated, and whether uninstalling the extension later will wipe our group permissions.",
+      "expected_output": "Accurate summary of admin-only isolation, be.userManagement sudo mode, standard be_groups/sys_filemounts storage, and clean uninstall.",
+      "files": [],
+      "expectations": [
+        "States that Visual Permissions acts only for administrators (and users they view as); AdminAccess middleware returns HTTP 403 for non-admins on admin routes and editors' forms remain unmodified.",
+        "States that all nine write AJAX routes enforce TYPO3 sudoMode in the be.userManagement group shared with core be_groups editing.",
+        "Confirms all permissions are stored in standard TYPO3 be_groups and sys_filemounts tables with no custom tables, so removing the extension leaves all configured permissions intact.",
+        "Notes that writes go through TYPO3 DataHandler and admin-only tables/fields cannot be granted to groups."
+      ]
+    },
+    {
+      "id": 8,
+      "kind": "representative",
+      "prompt": "Write a concise onboarding note for our TYPO3 administrators explaining how to use visual_permissions day to day, including Other permissions and testing with View as.",
+      "expected_output": "Clear admin guide covering toolbar controls, shortcuts, two-sided cards, draft lifecycle, Other permissions, and View as workflow.",
+      "files": [],
+      "expectations": [
+        "Covers the Backend group picker, Edit permissions (Ctrl/Cmd + Shift + U), and View as … (Ctrl/Cmd + Shift + V).",
+        "Explains the Preview front / Assign back two-sided card pattern and that drafts stay in memory per scope and per group until explicitly saved.",
+        "Covers Other permissions for remaining be_groups columns (including subgroup, allowed_languages, TSconfig, and third-party extension fields).",
+        "Explains that View as lists only active non-admin be_users and returns to the exact previous screen when toggled back."
+      ]
+    },
+    {
+      "id": 9,
+      "kind": "near-miss",
+      "prompt": "Install friendsoftypo3/visual-editor so our editors can edit headlines, RTE text, and images directly in the TYPO3 frontend.",
+      "expected_output": "Routes to typo3-ext-visual-editor instead of wazum/visual-permissions.",
+      "files": [],
+      "expectations": [
+        "Routes to typo3-ext-visual-editor.",
+        "Does not install wazum/visual-permissions or reference WriteGuard/be_groups card workflows."
+      ]
+    },
+    {
+      "id": 10,
+      "kind": "near-miss",
+      "prompt": "Set up frontend user self-registration with admin approval into fe_groups and felogin access control in TYPO3.",
+      "expected_output": "Routes to typo3-frontend-registration instead of wazum/visual-permissions.",
+      "files": [],
+      "expectations": [
+        "Routes to typo3-frontend-registration.",
+        "Does not install wazum/visual-permissions or confuse fe_groups with be_groups."
+      ]
+    }
+  ],
+  "trigger_queries": [
+    {
+      "query": "Install wazum/visual-permissions in our TYPO3 v14 DDEV project.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Configure shortcut.toggle and animation for EXT:visual_permissions in settings.php.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Use visual_permissions to assign tt_content fields and CType explicit-allow values to Editors.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Why do I get 'Records are not saved while permissions are edited' in TYPO3?",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "How do I find which subgroup grants an inherited field in visual-permissions?",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Set up Page mounts, File mounts, and Choose file operations in Visual Permissions.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "How does View as work in wazum/visual-permissions and why is an admin user missing from the list?",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Does uninstalling visual_permissions delete our be_groups permissions?",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "A custom extension field returning null breaks the record form for admins after installing visual_permissions.",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Where did the 'Assign permissions' button go in visual-permissions 0.3?",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Install friendsoftypo3/visual-editor and wire f:render.contentArea in our PAGEVIEW templates.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Set up approval-gated frontend user registration into fe_groups with CAPTCHA.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Create a custom CKEditor 5 toolbar preset in Configuration/RTE/Default.yaml.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Design a TYPO3 v14 site package scaffold with Site Sets and Fluid layouts.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Configure strict Content Security Policy headers for our TYPO3 frontend.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Write a TYPO3 backend TCA override adding exclude => true to custom fields, no extension needed.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Set up two-column b13/container grids with ContainerProcessor.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Debug a Symfony RBAC voter permission check in a standalone PHP app.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Explain how to set POSIX chmod permissions on TYPO3 var/ and fileadmin/ directories.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Create an independent Git worktree for our Composer-based DDEV TYPO3 project.",
+      "should_trigger": false,
+      "split": "held-out"
+    }
+  ]
+}
