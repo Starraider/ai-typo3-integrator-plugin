@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.3.0](https://github.com/Starraider/ai-typo3-integrator-plugin/compare/v1.2.0...v1.3.0) (2026-12-23)
+
+
+### Features
+
+* add typo3-ai-t3af agent skill for TYPO3 AI Foundation configuration and MCP integration ([7bef7d6](https://github.com/Starraider/ai-typo3-integrator-plugin/commit/7bef7d6813b67fb92f109f5d7b4e1b363bb6720c))
+* add typo3-ext-image-autoresize skill for image autoresize extension management ([57c06bb](https://github.com/Starraider/ai-typo3-integrator-plugin/commit/57c06bb7faf536b9a24feea1cb4e79019c9ccfda))
+* add typo3-ext-visual-editor skill for friendsoftypo3/visual-editor ([4bcaa44](https://github.com/Starraider/ai-typo3-integrator-plugin/commit/4bcaa446315671a20b68993d49af21d06ce8f235))
+* add typo3-ext-visual-permissions agent skill for wazum/visual-permissions ([f7f6810](https://github.com/Starraider/ai-typo3-integrator-plugin/commit/f7f681022da6e2ce75839acfdd4f80dd26d48ae3))
+* add typo3-meta-info agent skill for SEO and social metadata generation ([498189e](https://github.com/Starraider/ai-typo3-integrator-plugin/commit/498189ea52e979c46e0cdae1532ae4616871d7cb))
+
 ## [1.1.0](https://github.com/Starraider/ai-typo3-integrator-plugin/compare/v1.0.0...v1.1.0) (2026-09-29)
 
 
