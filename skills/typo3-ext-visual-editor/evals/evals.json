@@ -1,0 +1,234 @@
+{
+  "skill_name": "typo3-ext-visual-editor",
+  "evals": [
+    {
+      "id": 1,
+      "kind": "representative",
+      "prompt": "Install friendsoftypo3/visual-editor in our TYPO3 v14 DDEV project and update our PAGEVIEW site package templates for inline editing.",
+      "expected_output": "Composer installation via DDEV wrapper, cache flush, permission/CSP baseline check, and v14.2+ f:render.contentArea plus f:render.text template integration.",
+      "files": [],
+      "expectations": [
+        "Inspects composer.json/composer.lock and confirms TYPO3 v14 compatibility before installing.",
+        "Installs friendsoftypo3/visual-editor using ddev composer require and clears TYPO3 caches.",
+        "Uses <f:render.contentArea contentArea=\"{content.*}\" /> rather than legacy <f:mark.contentArea> or unverified colPos/pageUid arguments.",
+        "Uses <f:render.text> with TCA database column names for editable text/richtext fields.",
+        "Does not edit vendor/ and checks Web > Edit (web_edit) permissions."
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "representative",
+      "prompt": "Our TYPO3 v13 site uses lib.dynamicContent and b13/container. How do we make both page columns and nested container columns editable in Visual Editor?",
+      "expected_output": "TYPO3 v13 fallback integration using <f:mark.contentArea> with colPos and txContainerParent.",
+      "files": [],
+      "expectations": [
+        "Recognizes TYPO3 v13 lacks core <f:render.contentArea> and uses <f:mark.contentArea>.",
+        "Wraps lib.dynamicContent with <f:mark.contentArea colPos=\"...\">.",
+        "Passes txContainerParent=\"{record.uid}\" (or verified container UID variable) alongside colPos for b13/container sub-columns.",
+        "Checks ContainerProcessor child rendering loop and does not overwrite vendor/ files."
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "representative",
+      "prompt": "Make our Content Blocks hero element editable in Visual Editor—headline, bodytext, and hero image rendered via a custom <picture> ViewHelper.",
+      "expected_output": "Content Blocks database-column mapping for f:render.text and explicit image trade-off moving to f:image backed by sys_file_reference.",
+      "files": [],
+      "expectations": [
+        "Uses the actual TCA/database column name (including Content Blocks vendor prefix) in <f:render.text>, not an unprefixed identifier or camelCase property.",
+        "Explains that custom <picture> ViewHelpers and f:uri.image are not inline-editable in Visual Editor.",
+        "Recommends standard <f:image> backed by a sys_file_reference for replace/crop/alt editing or explicitly documents the trade-off."
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "edge-case",
+      "prompt": "Our custom CKEditor styles from contentsCss are missing inside Visual Editor, and the edit cues clash with our brand colors and get clipped inside cards.",
+      "expected_output": "Frontend CSS mirroring guidance, --ve-* CSS custom properties customization, and <ve-content-element> layout checks.",
+      "files": [],
+      "expectations": [
+        "Explains that Visual Editor uses frontend CSS as the source of truth and does not automatically load CKEditor contentsCss.",
+        "Directs mirroring required RTE rules into the site package frontend stylesheet and rebuilding assets.",
+        "Customizes edit overlays via --ve-* CSS custom properties (verifying exact names in the installed README/CSS).",
+        "Checks overflow: hidden, z-index stacking contexts, and direct-child selectors around <ve-content-element>."
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "edge-case",
+      "prompt": "We wrapped tx_news_domain_model_news records for inline editing, but hidden news records vanish in edit mode. What should we configure without accidentally exposing hidden images?",
+      "expected_output": "Targeted showHiddenRecordsOfTables configuration and stdWrap.wrapContentElementsWithVeWrapper check.",
+      "files": [],
+      "expectations": [
+        "Sets $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['visual_editor']['showHiddenRecordsOfTables'] = 'tt_content,tx_news_domain_model_news' in config/system/settings.php or additional.php.",
+        "Keeps tt_content in the comma-separated list.",
+        "Does not add sys_file_reference, noting hidden file references remain hidden by default like on the frontend.",
+        "References stdWrap.wrapContentElementsWithVeWrapper for custom non-tt_content record wrapping."
+      ]
+    },
+    {
+      "id": 6,
+      "kind": "edge-case",
+      "prompt": "On our multi-domain TYPO3 site, editors cannot see Web > Edit, lose their backend session when switching domains, and worry about CSP errors.",
+      "expected_output": "Permission checklist, wapplersystems/multisite-belogin recommendation, and strict CSP preservation guidance.",
+      "files": [],
+      "expectations": [
+        "Checks be_groups access to the Web > Edit (web_edit) module plus page and TCA field permissions.",
+        "Recommends wapplersystems/multisite-belogin for cross-domain backend sessions.",
+        "Explains that strict CSP stays intact outside edit mode and nonces/hashes are preserved in edit mode.",
+        "Explicitly avoids weakening script-src with 'unsafe-inline'."
+      ]
+    },
+    {
+      "id": 7,
+      "kind": "edge-case",
+      "prompt": "We need to pass a custom frontend route argument from tx_myextension into the New Content Element Wizard when editors add an element via Visual Editor.",
+      "expected_output": "PSR-14 listener for ModifyNewContentElementWizardUrlParameterEvent paired with core ModifyNewContentElementWizardItemsEvent.",
+      "files": [],
+      "expectations": [
+        "Uses TYPO3\\CMS\\VisualEditor\\Events\\ModifyNewContentElementWizardUrlParameterEvent with #[AsEventListener].",
+        "Reads getUsedArguments() / getParameters() and updates with setParameters(...).",
+        "Notes consuming the passed parameters inside TYPO3 Core's ModifyNewContentElementWizardItemsEvent (for example to set defaultValues).",
+        "Advises verifying exact signatures against the installed extension source."
+      ]
+    },
+    {
+      "id": 8,
+      "kind": "representative",
+      "prompt": "Write a concise onboarding guide for our editors using visual_editor 1.8 on TYPO3 v14, including multilingual editing, links, copying elements, and empty fields.",
+      "expected_output": "Clear editor guide covering Web > Edit, Ctrl/Cmd+click links, Ctrl+drop copy, Spotlight, show empty, workspaces/autosave, and side-by-side multilingual editing.",
+      "files": [],
+      "expectations": [
+        "Covers opening links inside editable text with Ctrl/Cmd + click or middle mouse button.",
+        "Distinguishes drag-and-drop move from Ctrl + drop copy and mentions inline add/delete controls.",
+        "Explains Spotlight and the 'show empty' toggle.",
+        "Explains autosave vs. workspace guidance when autosave is disabled.",
+        "Describes the TYPO3 v14 / 1.8.0+ 'Multi language' side-by-side frontend editing and simultaneous save."
+      ]
+    },
+    {
+      "id": 9,
+      "kind": "near-miss",
+      "prompt": "Create a custom CKEditor 5 toolbar preset YAML file with bespoke styleSet definitions and allowed HTML tags. We do not use Visual Editor.",
+      "expected_output": "Routes to typo3-rte-ckeditor instead of visual_editor setup.",
+      "files": [],
+      "expectations": [
+        "Routes to typo3-rte-ckeditor.",
+        "Does not install friendsoftypo3/visual-editor or introduce --ve-* / f:render.contentArea changes."
+      ]
+    },
+    {
+      "id": 10,
+      "kind": "near-miss",
+      "prompt": "Build an accessible Fluid accordion partial with keyboard support in our site package; Visual Editor is not installed or planned.",
+      "expected_output": "Routes to typo3-fluid-patterns without Visual Editor dependencies.",
+      "files": [],
+      "expectations": [
+        "Routes to typo3-fluid-patterns.",
+        "Does not install visual_editor or add visual_editor-specific configuration."
+      ]
+    }
+  ],
+  "trigger_queries": [
+    {
+      "query": "Install friendsoftypo3/visual-editor in our TYPO3 v14 DDEV site package.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Make our Fluid templates ready for EXT:visual_editor with f:render.text and f:render.contentArea.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Wrap b13/container columns with f:mark.contentArea on TYPO3 v13.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Why aren't my CKEditor contentsCss styles showing up in Visual Editor?",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Customize the --ve-* edit cues so Visual Editor matches our brand theme.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Set showHiddenRecordsOfTables so hidden news records show up in edit mode.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Editors lose their backend login across domains inside Web > Edit.",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "How do editors use the side-by-side Multi language view in visual_editor 1.8?",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Our Content Block <picture> images cannot be clicked to crop in Visual Editor.",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Hook ModifyNewContentElementWizardUrlParameterEvent to pass route args from the frontend.",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Configure a custom CKEditor 5 toolbar preset in Configuration/RTE/Default.yaml.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Create a TYPO3 v14 site package scaffold with PAGEVIEW layouts.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Add a two-column b13/container CType with ContainerProcessor, no frontend editing needed.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Set up a strict Content Security Policy for a TYPO3 site without Visual Editor.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Build an accessible Fluid tab component with progressive enhancement.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Create a new Content Block YAML definition for a pricing table.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Configure georgringer/news detail SEO ViewHelpers and pagination routing.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Fix our classic TYPO3 backend Page module preview renderer.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Install a visual editor plugin in WordPress Gutenberg.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Write a Playwright visual regression test for the homepage header.",
+      "should_trigger": false,
+      "split": "held-out"
+    }
+  ]
+}
