@@ -1,0 +1,235 @@
+{
+  "skill_name": "typo3-ext-image-autoresize",
+  "evals": [
+    {
+      "id": 1,
+      "kind": "representative",
+      "prompt": "Install causal/image_autoresize in our TYPO3 v14 DDEV project and configure sensible maximum image sizes for uploads.",
+      "expected_output": "Checks compatibility baseline, audits the project's actual rendered image sizes BEFORE choosing max_width/max_height/max_size, installs via ddev composer require causal/image_autoresize, and writes config/image_autoresize.config.php.",
+      "files": [],
+      "expectations": [
+        "Verifies TYPO3 (^12 || ^13 || ^14), PHP (8.1-8.6), ext-exif, ext-json, iptcparse, GFX processor, and FAL Local storage.",
+        "Audits Fluid templates, TypoScript/Site Sets, TCA cropVariants, CSS/SCSS/Tailwind containers, and fileadmin folders before choosing max_width, max_height, or max_size.",
+        "Produces an Image Size Audit Report documenting sources, DPR/crop headroom, portrait handling, and exceptions before committing limits.",
+        "Installs causal/image_autoresize (with underscore, not hyphen) using ddev composer require and flushes caches.",
+        "Writes configuration to config/image_autoresize.config.php (not $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'])."
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "representative",
+      "prompt": "Investigate our TYPO3 site package to find out what maximum image dimensions image_autoresize should enforce if our largest hero is 1920px wide on 1x (Retina 2x supported) and we also have portrait team photos and a 21:9 banner crop.",
+      "expected_output": "Evidence-based audit accounting for DPR, extreme 21:9 crop headroom, and portrait-vs-landscape symmetric bounding box paired with max_size pixel area.",
+      "files": [],
+      "expectations": [
+        "Inspects templates, TypoScript, cropVariants, and CSS for maxWidth/maxHeight, srcset descriptors, and aspect ratios.",
+        "Avoids the default asymmetric 1920x1080 box that severely shrinks portrait team photos (e.g., 3000x4000 -> 810x1080).",
+        "Recommends a symmetric bounding box (e.g., 2560x2560 or appropriate audited size) combined with max_size as megapixel area (width x height, decimal M).",
+        "Accounts for crop headroom on the 21:9 banner crop so TYPO3 does not upscale sources.",
+        "Presents findings in the structured Image Size Audit Report format before changing config."
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "representative",
+      "prompt": "Create a config/image_autoresize.config.php with general web limits of 1920x1920 (4M pixel area, 300K threshold), BMP/TIFF-to-JPG conversion, and a rule set allowing 4000x4000 with preserved metadata in 1:/press/.",
+      "expected_output": "Valid PHP array matching the FlexForm rulesets schema, FAL directory syntax, and distinct subdirectory for the directory-only rule set.",
+      "files": [],
+      "expectations": [
+        "Uses FAL storage prefix syntax ('1:/...' rather than 'fileadmin/...').",
+        "Uses valid FlexForm nesting under rulesets.data.sDEF.lDEF.ruleset.el.<id>.container.el.",
+        "Explains that directory-only rule sets (empty usergroup) must use a subdirectory distinct from general directories so initializeRulesets() does not strip them via array_diff_key.",
+        "Sets keep_metadata = '1' in the press rule set and leaves unchanged fields empty to inherit general defaults.",
+        "Validates syntax with php -l config/image_autoresize.config.php."
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "representative",
+      "prompt": "We uploaded 3000 legacy images via SFTP into fileadmin/. How do we safely run imageautoresize:batchresize from CLI and set up a recurring Scheduler task while keeping 1:/templates/ and 1:/press/ untouched?",
+      "expected_output": "Backup and read-only inventory checklist plus exact positional CLI arguments (not --options) and Scheduler task setup.",
+      "files": [],
+      "expectations": [
+        "Requires a verified backup and read-only inventory before running because batch resize modifies files in place and has no --dry-run flag.",
+        "Uses positional arguments (e.g., ./vendor/bin/typo3 imageautoresize:batchresize \"\" \"1:/templates/,1:/press/\") instead of the broken --defaultDirectories/--excludeDirectories flags mentioned in upstream RST docs.",
+        "Uses the exact command name imageautoresize:batchresize (no underscore in namespace).",
+        "Notes that dotfiles, _recycler_, and usergroup-restricted rule sets are skipped during batch runs.",
+        "Explains configuring Scheduler with 'Execute console commands (scheduler)' and running under the same OS file owner."
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "edge-case",
+      "prompt": "Our image_autoresize settings in config/system/settings.php under EXTENSIONS are ignored, '400B' threshold triggers weird behavior, and our rule set overriding auto_orient and resize_png_with_alpha has no effect. Why?",
+      "expected_output": "Identifies all three upstream pitfalls accurately with exact fixes.",
+      "files": [],
+      "expectations": [
+        "Explains that causal/image_autoresize stores configuration in config/image_autoresize.config.php, not $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'].",
+        "Identifies the 'B' suffix bug in ImageResizer::expandValuesInRuleset() (factor evaluates to 0) and advises plain integer bytes, 'K', or 'M'.",
+        "States that auto_orient and resize_png_with_alpha are global-only options that cannot be overridden per rule set."
+      ]
+    },
+    {
+      "id": 6,
+      "kind": "edge-case",
+      "prompt": "Some uploaded images are completely skipped by image_autoresize with no resize: one is a transparent PNG logo, one is an animated GIF, one is a PDF, one is a JPEG stored on S3, and one JPEG shrank only from 500 KB to 494 KB.",
+      "expected_output": "Explains every exact skip condition and guard from ImageResizer.php and CoreResourceStorageEventListener.php.",
+      "files": [],
+      "expectations": [
+        "Explains transparent PNGs are skipped when resize_png_with_alpha is '0'.",
+        "Explains animated GIFs are always skipped via ImageUtility::isAnimatedGif().",
+        "Explains PDF (and SVG) are always excluded from file_types and never resized.",
+        "Explains only FAL LocalDriver storages are supported; S3/remote drivers are silently skipped.",
+        "Explains the < 10 KB savings guard discards same-format non-rotated resizes saving less than 10,240 bytes."
+      ]
+    },
+    {
+      "id": 7,
+      "kind": "edge-case",
+      "prompt": "We put a directory-only rule set for '1:/' in image_autoresize with no usergroup because our general config also watches '1:/', and now the rule set never applies. How do we fix it?",
+      "expected_output": "Explains array_diff_key deduplication in ImageResizer::initializeRulesets() and provides both valid fixes.",
+      "files": [],
+      "expectations": [
+        "Explains that when usergroup is empty, ImageResizer::initializeRulesets() removes directory entries identical to general directories via array_diff_key and drops the rule set if empty.",
+        "Advises either targeting a distinct subdirectory (e.g., 1:/press/) or restricting the rule set to specific backend usergroups.",
+        "Notes rule sets are evaluated top-to-bottom and the first matching rule set wins."
+      ]
+    },
+    {
+      "id": 8,
+      "kind": "representative",
+      "prompt": "Add a PSR-14 event listener in our TYPO3 site package to override image_autoresize max dimensions in staging and log every resized or converted file.",
+      "expected_output": "Correct PSR-14 listener classes and registration using Causal\\ImageAutoresize\\Event\\ProcessConfigurationEvent and ImageResizedEvent.",
+      "files": [],
+      "expectations": [
+        "Uses exact event classes Causal\\ImageAutoresize\\Event\\ProcessConfigurationEvent and Causal\\ImageAutoresize\\Event\\ImageResizedEvent (and optionally notes ProcessDefaultConfigurationEvent).",
+        "Uses the real API methods (getConfiguration/setConfiguration, getOperation returning RESIZE/RESIZE_CONVERT, getSource, getDestination, getNewWidth/getNewHeight).",
+        "Registers listeners via #[AsEventListener] or Services.yaml event.listener tag without editing vendor/."
+      ]
+    },
+    {
+      "id": 9,
+      "kind": "near-miss",
+      "prompt": "Build responsive <picture> markup with AVIF/WebP sources and lazy loading in our Fluid content templates.",
+      "expected_output": "Routes to typo3-fluid-patterns instead of installing or configuring causal/image_autoresize.",
+      "files": [],
+      "expectations": [
+        "Routes to typo3-fluid-patterns.",
+        "Does not install causal/image_autoresize or generate config/image_autoresize.config.php."
+      ]
+    },
+    {
+      "id": 10,
+      "kind": "near-miss",
+      "prompt": "Generate favicons, apple-touch-icon.png, and site.webmanifest for our TYPO3 site package.",
+      "expected_output": "Routes to typo3-favicon-manifest instead of causal/image_autoresize.",
+      "files": [],
+      "expectations": [
+        "Routes to typo3-favicon-manifest.",
+        "Does not install causal/image_autoresize or run imageautoresize:batchresize."
+      ]
+    }
+  ],
+  "trigger_queries": [
+    {
+      "query": "Install causal/image_autoresize in our TYPO3 v14 DDEV project.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Audit our TYPO3 project templates and cropVariants to choose max_width and max_height for image_autoresize.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Create a config/image_autoresize.config.php with a press folder rule set and TIFF to JPG conversion.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Run imageautoresize:batchresize while excluding 1:/templates/ and schedule it in TYPO3.",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Why does --excludeDirectories fail with imageautoresize:batchresize on TYPO3?",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "Why are portrait photos shrunk to 810x1080 by EXT:image_autoresize defaults?",
+      "should_trigger": true,
+      "split": "training"
+    },
+    {
+      "query": "My threshold '400B' in image_autoresize doesn't work as expected — what's wrong?",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "How do I listen to ImageResizedEvent and ProcessConfigurationEvent in my TYPO3 site package?",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Why is my directory-only rule set in image_autoresize being ignored when general watches 1:/?",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Does causal/image_autoresize support AWS S3 FAL storages and preserve EXIF metadata?",
+      "should_trigger": true,
+      "split": "held-out"
+    },
+    {
+      "query": "Write a Fluid <picture> partial with srcset and sizes for a hero banner.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Generate favicons, touch icons, and site.webmanifest for TYPO3.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Optimize Open Graph and Twitter meta descriptions for a TYPO3 landing page.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Install wazum/visual-permissions to edit backend user group rights on screen.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Install friendsoftypo3/visual-editor for inline frontend content editing.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Set up a two-column b13/container grid element with ContainerProcessor.",
+      "should_trigger": false,
+      "split": "training"
+    },
+    {
+      "query": "Configure Content Security Policy headers for TYPO3 frontend assets.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Compress PNG icons in a Node.js Vite build pipeline with sharp.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Write a TYPO3 route enhancer YAML for EXT:news detail URLs.",
+      "should_trigger": false,
+      "split": "held-out"
+    },
+    {
+      "query": "Create a Deployer 8 deployment recipe for a TYPO3 v14 project.",
+      "should_trigger": false,
+      "split": "held-out"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ This collection of portable, reusable Skills complies with the [Agent Plugin 1.0
 ## Package contract
 
 - **Plugin:** `ai-typo3-integrator-plugin` (`plugin.json`, schema 1.0.0)
-- **Portable components:** 31 immediate-child [Agent Skills](https://agentskills.io/specification) in `skills/`
+- **Portable components:** 32 immediate-child [Agent Skills](https://agentskills.io/specification) in `skills/`
 - **MCP servers:** none
 - **License:** CC-BY-4.0; see [LICENSE](LICENSE)
 
@@ -28,6 +28,7 @@ This collection of portable, reusable Skills complies with the [Agent Plugin 1.0
 | [typo3-deployer-deployment](skills/typo3-deployer-deployment/README.md) | Deployer 8 recipes, upgrades, and GitHub Actions deployments |
 | [typo3-ext-blog](skills/typo3-ext-blog/README.md) | `t3g/blog` setup, custom design, page layouts, sidebars, widgets, and comments |
 | [typo3-ext-container](skills/typo3-ext-container/README.md) | `b13/container` CTypes, nested content, and grid rendering |
+| [typo3-ext-image-autoresize](skills/typo3-ext-image-autoresize/README.md) | `causal/image_autoresize` setup, project max image size audit, `config/image_autoresize.config.php`, rule sets, batch resizing, and troubleshooting |
 | [typo3-ext-news](skills/typo3-ext-news/README.md) | EXT:news configuration, templates, and site-package integration |
 | [typo3-ext-visual-editor](skills/typo3-ext-visual-editor/README.md) | `friendsoftypo3/visual-editor` setup, Fluid integration, styling, multilingual frontend editing, and troubleshooting |
 | [typo3-ext-visual-permissions](skills/typo3-ext-visual-permissions/README.md) | `wazum/visual-permissions` setup, extension settings, in-context backend group permission editing, View as testing, and troubleshooting |
